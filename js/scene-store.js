@@ -19,7 +19,7 @@ function openDb() {
 
 /**
  * @param {string} id
- * @param {{ kind: 'lrvdcf'|'sh3', ply: ArrayBuffer, basis?: ArrayBuffer, basisJson?: string }} payload
+ * @param {{ kind: 'lrvdcf'|'sh3', ply: ArrayBuffer, basisJson?: string, lut?: ArrayBuffer, fileName?: string }} payload
  */
 export async function putUpload(id, payload) {
   const db = await openDb();

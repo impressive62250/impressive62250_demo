@@ -1,5 +1,5 @@
-import { detectPlySceneKindFromBuffer, inferShDegreeFromProperties } from "./ply-loader.js?v=22";
-import { stashTransfer } from "./file-transfer.js?v=22";
+import { detectPlySceneKindFromBuffer, inferShDegreeFromProperties } from "./ply-loader.js?v=23";
+import { putUpload } from "./scene-store.js";
 
 const sceneSelect = document.getElementById("scene-select");
 const filePly = document.getElementById("file-ply");
@@ -51,24 +51,22 @@ document.getElementById("open-local")?.addEventListener("click", async () => {
     return;
   }
   try {
-    setStatus("Preparing files...", "loading");
+    setStatus("Saving files for viewer…", "loading");
     const plyBuf = await plyFile.arrayBuffer();
     const { kind } = detectPlySceneKindFromBuffer(plyBuf);
     if (kind !== "lrvdcf") {
       throw new Error("Not LR-VDCF PLY (need alpha_*). Use Option C for standard 3DGS.");
     }
     const id = crypto.randomUUID();
-    const plyUrl = URL.createObjectURL(plyFile);
-    const basisUrl = URL.createObjectURL(basisFile);
-    const lutUrl = lutFile ? URL.createObjectURL(lutFile) : undefined;
-    stashTransfer(id, {
+    const payload = {
       kind: "lrvdcf",
-      plyUrl,
-      basisUrl,
-      lutUrl,
+      ply: plyBuf,
+      basisJson: await basisFile.text(),
       fileName: plyFile.name,
-    });
-    openViewer({ source: "lrvdcf", id, xfer: "1" });
+    };
+    if (lutFile) payload.lut = await lutFile.arrayBuffer();
+    await putUpload(id, payload);
+    openViewer({ source: "lrvdcf", id });
   } catch (err) {
     console.error(err);
     setStatus(err.message, "error");
@@ -82,18 +80,21 @@ document.getElementById("open-sh3")?.addEventListener("click", async () => {
     return;
   }
   try {
-    setStatus("Preparing file...", "loading");
+    setStatus("Saving file for viewer…", "loading");
     const plyBuf = await plyFile.arrayBuffer();
     const { kind, properties } = detectPlySceneKindFromBuffer(plyBuf);
     if (kind !== "standard3dgs") {
       throw new Error("Not standard 3DGS (need f_rest_*). LR-VDCF uses Option B.");
     }
     const sh = inferShDegreeFromProperties(properties);
-    setStatus(`Detected standard 3DGS (SH${sh}), preparing…`, "loading");
+    setStatus(`Detected standard 3DGS (SH${sh}), saving…`, "loading");
     const id = crypto.randomUUID();
-    const plyUrl = URL.createObjectURL(plyFile);
-    stashTransfer(id, { kind: "sh3", plyUrl, fileName: plyFile.name });
-    openViewer({ source: "sh3", id, xfer: "1" });
+    await putUpload(id, {
+      kind: "sh3",
+      ply: plyBuf,
+      fileName: plyFile.name,
+    });
+    openViewer({ source: "sh3", id });
   } catch (err) {
     console.error(err);
     setStatus(err.message, "error");

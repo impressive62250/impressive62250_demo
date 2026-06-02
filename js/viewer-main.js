@@ -15,7 +15,6 @@ import {
 } from "./camera.js?v=21";
 import { GaussianViewer } from "./gaussian-viewer.js?v=21";
 import { getUpload, deleteUpload } from "./scene-store.js";
-import { takeTransfer, revokeTransferUrls } from "./file-transfer.js?v=22";
 
 const viewerRoot = document.getElementById("viewer-root");
 const hud = document.getElementById("hud");
@@ -389,70 +388,6 @@ function loop() {
   rafId = requestAnimationFrame(loop);
 }
 
-async function loadFromSessionTransfer(id, kind) {
-  resetInitTimings();
-  const loadT0 = performance.now();
-  const meta = takeTransfer(id);
-  if (!meta) {
-    throw new Error("Upload session expired — go back and select the files again.");
-  }
-
-  try {
-    const plyRes = await fetch(meta.plyUrl);
-    if (!plyRes.ok) throw new Error(`PLY read failed: ${plyRes.status}`);
-    const plyBuf = await plyRes.arrayBuffer();
-
-    if (kind === "lrvdcf") {
-      sceneKind = "lrvdcf";
-      shDegree = 0;
-      setMlpUiVisible(true);
-      if (sceneTitleEl) sceneTitleEl.textContent = meta.fileName || "Local LR-VDCF";
-
-      const tPly = performance.now();
-      const basisRes = await fetch(meta.basisUrl);
-      if (!basisRes.ok) throw new Error(`Basis read failed: ${basisRes.status}`);
-      basisMeta = await basisRes.json();
-      const plyData = await loadLrvdcfPly(plyBuf);
-      initTimings.plyParse = performance.now() - tPly;
-      initTimings.basisLoad = initTimings.plyParse;
-
-      let lutBuffer = null;
-      if (meta.lutUrl) {
-        const lutRes = await fetch(meta.lutUrl);
-        if (lutRes.ok) lutBuffer = await lutRes.arrayBuffer();
-      }
-
-      currentManifest = {
-        total_bytes: plyBuf.byteLength + JSON.stringify(basisMeta).length,
-        ...(lutBuffer ? { direction_lut: "upload" } : {}),
-      };
-      assetBase = "";
-      defaultView = null;
-
-      await initScene(plyData, { buffer: plyBuf }, currentManifest, null, {
-        preloadedLutBuffer: lutBuffer,
-      });
-    } else {
-      setMlpUiVisible(false);
-      useMlp = false;
-      if (sceneTitleEl) {
-        sceneTitleEl.textContent = meta.fileName || "Standard 3DGS (SH)";
-      }
-      const { properties } = detectPlySceneKindFromBuffer(plyBuf);
-      const tPly = performance.now();
-      const { positions } = await loadPlyPositionsOnly(plyBuf);
-      initTimings.plyParse = performance.now() - tPly;
-      currentManifest = { ply_bytes: plyBuf.byteLength };
-      await initStandard3dgsScene(plyBuf, positions, properties, currentManifest);
-    }
-
-    initTimings.total = performance.now() - loadT0;
-    setStatus(`Ready — ${formatInitTimingsLine()}`, "ok");
-  } finally {
-    revokeTransferUrls(meta);
-  }
-}
-
 async function loadFromIndexedUpload(id, kind) {
   resetInitTimings();
   const loadT0 = performance.now();
@@ -471,9 +406,15 @@ async function loadFromIndexedUpload(id, kind) {
     const plyData = await loadLrvdcfPly(stored.ply);
     initTimings.plyParse = performance.now() - tPly;
     initTimings.basisLoad = 0;
-    currentManifest = { total_bytes: stored.ply.byteLength + stored.basisJson.length };
+    currentManifest = {
+      total_bytes: stored.ply.byteLength + stored.basisJson.length,
+      ...(stored.lut ? { direction_lut: "upload" } : {}),
+    };
+    assetBase = "";
     defaultView = null;
-    await initScene(plyData, { buffer: stored.ply }, currentManifest, null);
+    await initScene(plyData, { buffer: stored.ply }, currentManifest, null, {
+      preloadedLutBuffer: stored.lut ?? null,
+    });
   } else {
     setMlpUiVisible(false);
     useMlp = false;
@@ -526,19 +467,11 @@ async function bootFromQuery() {
       return;
     }
     if (source === "lrvdcf" && id) {
-      if (params.get("xfer") === "1") {
-        await loadFromSessionTransfer(id, "lrvdcf");
-      } else {
-        await loadFromIndexedUpload(id, "lrvdcf");
-      }
+      await loadFromIndexedUpload(id, "lrvdcf");
       return;
     }
     if (source === "sh3" && id) {
-      if (params.get("xfer") === "1") {
-        await loadFromSessionTransfer(id, "sh3");
-      } else {
-        await loadFromIndexedUpload(id, "sh3");
-      }
+      await loadFromIndexedUpload(id, "sh3");
       return;
     }
     setStatus("No scene specified.", "error");
