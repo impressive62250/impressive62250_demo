@@ -20,7 +20,7 @@ export function parseDirectionLutBin(buffer) {
 /** @param {ArrayBuffer} buffer */
 export function loadDirectionLUTFromBuffer(buffer) {
   const data = parseDirectionLutBin(buffer);
-  console.info(`[LR-VDCF] Loaded precomputed LUT (${data.res}×${data.res}) from buffer`);
+  console.info(`[LeanGS] Loaded precomputed LUT (${data.res}×${data.res}) from buffer`);
   return data;
 }
 
@@ -32,11 +32,11 @@ export async function loadDirectionLUT(baseUrl, manifest, basisNet, res = 64) {
     if (resFetch.ok) {
       const buf = await resFetch.arrayBuffer();
       const data = loadDirectionLUTFromBuffer(buf);
-      console.info(`[LR-VDCF] Loaded precomputed LUT (${data.res}×${data.res}) from ${lutName}`);
+      console.info(`[LeanGS] Loaded precomputed LUT (${data.res}×${data.res}) from ${lutName}`);
       return data;
     }
   }
   const { buildDirectionLUT } = await import("./direction-lut.js");
-  console.info("[LR-VDCF] Building direction LUT in browser (use export for faster load)");
+  console.info("[LeanGS] Building direction LUT in browser (use export for faster load)");
   return buildDirectionLUT(basisNet, res);
 }

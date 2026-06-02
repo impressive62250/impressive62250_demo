@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Export LR-VDCF assets for the web viewer.
+Export LeanGS assets for the web viewer.
 
 Usage:
   python scripts/export_web_assets.py \\
@@ -102,7 +102,7 @@ def export_basis_json(pth_path: Path, out_path: Path) -> dict:
 
     k = int(layers[-1]["out_features"] // 3)
     meta = {
-        "format": "lrvdcf_basis_v1",
+        "format": "leangs_basis_v1",
         "K": k,
         "hidden_dim": int(layers[0]["out_features"]),
         "use_positional_encoding": True,

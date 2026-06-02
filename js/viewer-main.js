@@ -29,7 +29,7 @@ let basisMeta;
 let sceneData;
 let defaultView = null;
 let savedKelloggView = null;
-let sceneKind = "lrvdcf";
+let sceneKind = "leangs";
 let shDegree = 0;
 let useWebGPU = true;
 let useMlp = false;
@@ -107,7 +107,7 @@ function backendLabel() {
 function sceneModeLabel() {
   return sceneKind === "standard3dgs"
     ? `Standard 3DGS SH${shDegree}`
-    : "LR-VDCF SH0 + optional MLP";
+    : "LeanGS SH0 + optional MLP";
 }
 
 function refreshSceneModeLabel() {
@@ -132,8 +132,8 @@ function updateHud() {
   const assetMb = formatAssetMb();
   const assetPart = assetMb != null ? ` | Asset: ${assetMb} MB` : "";
   hud.innerHTML = `
-    <div><strong>LR-VDCF Web Viewer</strong> — ${sceneModeLabel()}</div>
-    <div>Gaussians: ${count.toLocaleString()} | MLP: ${sceneKind === "lrvdcf" && useMlp ? "on" : "off"}${assetPart}</div>
+    <div><strong>LeanGS Web Viewer</strong> — ${sceneModeLabel()}</div>
+    <div>Gaussians: ${count.toLocaleString()} | MLP: ${sceneKind === "leangs" && useMlp ? "on" : "off"}${assetPart}</div>
     <div>FPS: ${fps.toFixed(1)} | Color: ${colorMs.toFixed(1)} ms | Backend: ${backendLabel()}</div>
     ${initLine ? `<div>Init: ${initLine}</div>` : ""}
     <div class="hint">Left drag: orbit · Right drag: pan · Scroll: zoom</div>
@@ -153,12 +153,12 @@ function refreshCpuColors(camPos) {
 }
 
 function uploadMlpColors() {
-  if (sceneKind !== "lrvdcf" || !useMlp || !gaussianViewer || !cpuColorCache) return;
+  if (sceneKind !== "leangs" || !useMlp || !gaussianViewer || !cpuColorCache) return;
   gaussianViewer.setSplatColors(cpuColorCache);
 }
 
 function restoreSh0Colors() {
-  if (sceneKind !== "lrvdcf" || !sceneData || !gaussianViewer) return;
+  if (sceneKind !== "leangs" || !sceneData || !gaussianViewer) return;
   gaussianViewer.setSplatColors(sceneData.baseColors);
 }
 
@@ -181,7 +181,7 @@ async function teardownViewer() {
 }
 
 async function ensureMlpPipeline(preloadedLutBuffer = null) {
-  if (sceneKind !== "lrvdcf" || !useMlp || !sceneData || !cpuBasis) return;
+  if (sceneKind !== "leangs" || !useMlp || !sceneData || !cpuBasis) return;
   if (lutData) return;
 
   if (preloadedLutBuffer) {
@@ -244,7 +244,7 @@ async function initScene(data, plySource, manifest = {}, viewJson = null, mlpOpt
   }
   initTimings.splatScene = performance.now() - tSplat;
 
-  if (sceneKind === "lrvdcf") {
+  if (sceneKind === "leangs") {
     gaussianViewer.setOpacitySource(data.opacities);
   }
 
@@ -257,7 +257,7 @@ async function initScene(data, plySource, manifest = {}, viewJson = null, mlpOpt
   }
   initTimings.cameraSetup = performance.now() - tCam;
 
-  if (sceneKind === "lrvdcf") {
+  if (sceneKind === "leangs") {
     cpuBasis = new BasisNetwork(basisMeta);
     cpuColorCache = new Float32Array(data.count * 3);
     cpuColorCache.set(data.baseColors);
@@ -319,7 +319,7 @@ async function initStandard3dgsScene(plyBuffer, positions, properties, manifest 
 async function loadSceneFromUrls(plyUrl, basisUrl, manifest, viewUrl = null) {
   resetInitTimings();
   const loadT0 = performance.now();
-  sceneKind = "lrvdcf";
+  sceneKind = "leangs";
   shDegree = 0;
   setMlpUiVisible(true);
   assetBase = plyUrl.slice(0, plyUrl.lastIndexOf("/"));
@@ -347,7 +347,7 @@ async function loadSceneFromUrls(plyUrl, basisUrl, manifest, viewUrl = null) {
   defaultView = viewJson;
   await initScene(plyData, plyUrl, manifest, viewJson);
   initTimings.total = performance.now() - loadT0;
-  console.info("[LR-VDCF] init timings", initTimings);
+  console.info("[LeanGS] init timings", initTimings);
 
   const label = viewJson?.label || viewJson?.img_name || "";
   setStatus(
@@ -370,7 +370,7 @@ async function loadBuiltinScene(name) {
 }
 
 function tickMlpColors() {
-  if (sceneKind !== "lrvdcf" || !useMlp || !lutData) return;
+  if (sceneKind !== "leangs" || !useMlp || !lutData) return;
   const camPos = getCamPos();
   if (useWebGPU && colorCompute?.ready && !colorCompute.isDeviceLost()) {
     colorCompute.kickUpdate(camPos[0], camPos[1], camPos[2]);
@@ -402,11 +402,11 @@ async function loadFromIndexedUpload(id, kind) {
   const stored = await getUpload(id);
   if (!stored) throw new Error("Upload expired — go back and select the scene again.");
 
-  if (kind === "lrvdcf") {
-    sceneKind = "lrvdcf";
+  if (kind === "leangs") {
+    sceneKind = "leangs";
     shDegree = 0;
     setMlpUiVisible(true);
-    if (sceneTitleEl) sceneTitleEl.textContent = stored.fileName || "Local LR-VDCF";
+    if (sceneTitleEl) sceneTitleEl.textContent = stored.fileName || "Local LeanGS";
 
     const tPly = performance.now();
     basisMeta = JSON.parse(stored.basisJson);
@@ -476,8 +476,8 @@ async function bootFromQuery() {
       await loadBuiltinScene(demo);
       return;
     }
-    if (source === "lrvdcf" && id) {
-      await loadFromIndexedUpload(id, "lrvdcf");
+    if (source === "leangs" && id) {
+      await loadFromIndexedUpload(id, "leangs");
       return;
     }
     if (source === "sh3" && id) {
@@ -496,7 +496,7 @@ async function bootFromQuery() {
 
 if (mlpToggle) useMlp = mlpToggle.checked;
 mlpToggle?.addEventListener("change", async (e) => {
-  if (sceneKind !== "lrvdcf") {
+  if (sceneKind !== "leangs") {
     e.target.checked = false;
     return;
   }
@@ -529,7 +529,7 @@ document.getElementById("reset-view")?.addEventListener("click", () => {
   } else {
     savedKelloggView = applyBoundsToViewer(viewer, sceneData.positions);
   }
-  if (sceneKind === "lrvdcf" && useMlp && lutData) {
+  if (sceneKind === "leangs" && useMlp && lutData) {
     refreshCpuColors(getCamPos());
     uploadMlpColors();
   }

@@ -7,7 +7,7 @@ Use a **dedicated GitHub account** not linked to authors (no university email, n
 ```bash
 git init
 git add .
-git commit -m "Initial LR-VDCF web viewer demo"
+git commit -m "Initial LeanGS web viewer demo"
 ```
 
 Ensure `git config user.name` / `user.email` use the anonymous account’s noreply address before committing.
@@ -42,7 +42,7 @@ If Actions fails with `Get Pages site failed`, enable Pages first, then re-run t
 
 ## 5. Rebuttal one-liner (English)
 
-> We provide an anonymous browser demo that loads the **compact LR-VDCF transmission asset** (~13–15 MB PLY + shared MLP weights) and performs **batched view-dependent color inference in WebGPU** at playback time, without offline SH bake or a large SH3 working set.
+> We provide an anonymous browser demo that loads the **compact LeanGS transmission asset** (~13–15 MB PLY + shared MLP weights) and performs **batched view-dependent color inference in WebGPU** at playback time, without offline SH bake or a large SH3 working set.
 
 ## 6. Optional: reduce repo size
 

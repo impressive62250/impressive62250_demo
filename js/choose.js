@@ -54,19 +54,19 @@ document.getElementById("open-local")?.addEventListener("click", async () => {
     setStatus("Saving files for viewer…", "loading");
     const plyBuf = await plyFile.arrayBuffer();
     const { kind } = detectPlySceneKindFromBuffer(plyBuf);
-    if (kind !== "lrvdcf") {
-      throw new Error("Not LR-VDCF PLY (need alpha_*). Use Option C for standard 3DGS.");
+    if (kind !== "leangs") {
+      throw new Error("Not LeanGS PLY (need alpha_*). Use Option C for standard 3DGS.");
     }
     const id = crypto.randomUUID();
     const payload = {
-      kind: "lrvdcf",
+      kind: "leangs",
       ply: plyBuf,
       basisJson: await basisFile.text(),
       fileName: plyFile.name,
     };
     if (lutFile) payload.lut = await lutFile.arrayBuffer();
     await putUpload(id, payload);
-    openViewer({ source: "lrvdcf", id });
+    openViewer({ source: "leangs", id });
   } catch (err) {
     console.error(err);
     setStatus(err.message, "error");
@@ -84,7 +84,7 @@ document.getElementById("open-sh3")?.addEventListener("click", async () => {
     const plyBuf = await plyFile.arrayBuffer();
     const { kind, properties } = detectPlySceneKindFromBuffer(plyBuf);
     if (kind !== "standard3dgs") {
-      throw new Error("Not standard 3DGS (need f_rest_*). LR-VDCF uses Option B.");
+      throw new Error("Not standard 3DGS (need f_rest_*). LeanGS uses Option B.");
     }
     const sh = inferShDegreeFromProperties(properties);
     setStatus(`Detected standard 3DGS (SH${sh}), saving…`, "loading");

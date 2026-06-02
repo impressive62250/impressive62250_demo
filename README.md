@@ -1,15 +1,15 @@
-# LR-VDCF Web Viewer
+# LeanGS Web Viewer
 
-Browser-based viewer for **LR-VDCF** Gaussian splat assets (`scene.ply` + shared `basis.json` MLP).
+Browser-based viewer for **LeanGS** Gaussian splat assets (`scene.ply` + shared `basis.json` MLP).
 
 Loads the **transmission-format PLY** directly — no SH bake, no expanded SH3 working set.
 
 ## Features
 
-- **LR-VDCF mode** — [@mkkellogg/gaussian-splats-3d](https://github.com/mkkellogg/GaussianSplats3D) with `sphericalHarmonicsDegree: 0` (SH0 / `f_dc` baseline, same idea as the [Kellogg demo](https://projects.markkellogg.org/threejs/demo_gaussian_splats_3d.php?sh=0))
-- **Optional LR-VDCF MLP highlights** — toggle adds view-dependent color from a shared basis network (LUT + WebGPU)
+- **LeanGS mode** — [@mkkellogg/gaussian-splats-3d](https://github.com/mkkellogg/GaussianSplats3D) with `sphericalHarmonicsDegree: 0` (SH0 / `f_dc` baseline, same idea as the [Kellogg demo](https://projects.markkellogg.org/threejs/demo_gaussian_splats_3d.php?sh=0))
+- **Optional LeanGS MLP highlights** — toggle adds view-dependent color from a shared basis network (LUT + WebGPU)
 - **Standard 3DGS SH upload** (Option C) — single `point_cloud.ply` with `f_rest_*`; Kellogg evaluates view-dependent SH in the splat shader (no `basis.json`, MLP disabled)
-- Parses LR-VDCF PLY (`f_dc_*`, `alpha_*`, geometry) for MLP coefficients
+- Parses LeanGS PLY (`f_dc_*`, `alpha_*`, geometry) for MLP coefficients
 - FPS / color timing overlay + **init timing** (PLY parse, splat load, camera, total) in the HUD
 - Full vertical orbit range (COLMAP `cameraUp = [0,-1,0]`)
 - Built-in demo scenes + local upload (`scene.ply` + `basis.json`)
@@ -34,7 +34,7 @@ python -m http.server 8080
 # Open http://localhost:8080
 ```
 
-Default view is **SH0 only** (MLP off). Enable **LR-VDCF MLP highlights** in the viewer sidebar to compare view-dependent effects.
+Default view is **SH0 only** (MLP off). Enable **LeanGS MLP highlights** in the viewer sidebar to compare view-dependent effects.
 
 ## Two-page flow
 
@@ -47,16 +47,16 @@ Switching scenes via **← Choose another scene** avoids WebGL black screen from
 
 | Format | Fields | Viewer mode |
 |--------|--------|-------------|
-| LR-VDCF | `f_dc_*`, `alpha_*`, geometry | SH0 + optional MLP (`basis.json` required) |
+| LeanGS | `f_dc_*`, `alpha_*`, geometry | SH0 + optional MLP (`basis.json` required) |
 | Standard 3DGS | `f_dc_*`, `f_rest_*` (≥45 for SH3), geometry | Kellogg SH1–3 (upload only, no basis) |
 
-Standard SH3 PLY files are typically much larger and use more GPU memory than the compact LR-VDCF transmission PLY.
+Standard SH3 PLY files are typically much larger and use more GPU memory than the compact LeanGS transmission PLY.
 
-## Asset format (LR-VDCF demos)
+## Asset format (LeanGS demos)
 
 | File | Description |
 |------|-------------|
-| `scene.ply` | LR-VDCF binary PLY |
+| `scene.ply` | LeanGS binary PLY |
 | `basis.json` | Exported MLP weights (`scripts/export_web_assets.py`) |
 | `direction_lut.bin` | Precomputed direction LUT (**strongly recommended** for fast MLP load) |
 | `manifest.json` | Scene metadata + byte sizes |

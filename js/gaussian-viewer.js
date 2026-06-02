@@ -1,5 +1,5 @@
 /**
- * Wrapper around @mkkellogg/gaussian-splats-3d (SH0 baseline + per-frame color override for LR-VDCF MLP).
+ * Wrapper around @mkkellogg/gaussian-splats-3d (SH0 baseline + per-frame color override for LeanGS MLP).
  */
 
 import * as GaussianSplats3D from "@mkkellogg/gaussian-splats-3d";
@@ -71,7 +71,7 @@ export class GaussianViewer {
     this.splatCount = this.viewer.splatMesh?.getSplatCount?.() ?? 0;
     if (options.expectedCount != null && this.splatCount !== options.expectedCount) {
       console.warn(
-        `[LR-VDCF] Splat count mismatch: PLY ${options.expectedCount} vs viewer ${this.splatCount} — MLP colors may be wrong`,
+        `[LeanGS] Splat count mismatch: PLY ${options.expectedCount} vs viewer ${this.splatCount} — MLP colors may be wrong`,
       );
     }
     return this.splatCount;
@@ -108,7 +108,7 @@ export class GaussianViewer {
     this.splatCount = this.viewer.splatMesh?.getSplatCount?.() ?? 0;
     if (options.expectedCount != null && this.splatCount !== options.expectedCount) {
       console.warn(
-        `[LR-VDCF] Splat count mismatch: expected ${options.expectedCount} vs ${this.splatCount}`,
+        `[LeanGS] Splat count mismatch: expected ${options.expectedCount} vs ${this.splatCount}`,
       );
     }
     return this.splatCount;
@@ -126,7 +126,7 @@ export class GaussianViewer {
     return [t.x, t.y, t.z];
   }
 
-  /** Cache per-splat opacity (0–255) from LR-VDCF data for color uploads. */
+  /** Cache per-splat opacity (0–255) from LeanGS data for color uploads. */
   setOpacitySource(opacities) {
     const n = opacities.length;
     this._opacityBytes = new Uint8Array(n);

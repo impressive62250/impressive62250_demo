@@ -1,5 +1,5 @@
 /**
- * WebGPU LR-VDCF color via direction LUT (MLP precomputed at load on CPU).
+ * WebGPU LeanGS color via direction LUT (MLP precomputed at load on CPU).
  * Per frame: view dir → LUT sample → alpha blend. Avoids 144K full MLP passes that hang Windows TDR.
  */
 
@@ -130,7 +130,7 @@ export class ColorCompute {
 
     this.device = await adapter.requestDevice();
     this.device.lost.then((info) => {
-      console.error("[LR-VDCF] WebGPU device lost:", info.message);
+      console.error("[LeanGS] WebGPU device lost:", info.message);
       this._deviceLost = true;
       this.ready = false;
     });
@@ -140,15 +140,15 @@ export class ColorCompute {
     this.lutOutDim = lutData.outDim;
     this.lutCpu = lutData.lut;
 
-    const module = this.device.createShaderModule({ code: WGSL, label: "lrvdcf-lut-color" });
+    const module = this.device.createShaderModule({ code: WGSL, label: "leangs-lut-color" });
     await assertShaderOk(module);
     this.pipeline = this.device.createComputePipeline({
-      label: "lrvdcf-lut-pipeline",
+      label: "leangs-lut-pipeline",
       layout: "auto",
       compute: { module, entryPoint: "main" },
     });
     this.ready = false;
-    console.info(`[LR-VDCF] WebGPU LUT shader OK (${this.lutRes}×${this.lutRes} directions)`);
+    console.info(`[LeanGS] WebGPU LUT shader OK (${this.lutRes}×${this.lutRes} directions)`);
   }
 
   createSceneBuffers(data) {
@@ -193,7 +193,7 @@ export class ColorCompute {
       ],
     });
     this.ready = !this._deviceLost;
-    console.info(`[LR-VDCF] WebGPU color ready for ${this.count.toLocaleString()} Gaussians (LUT path)`);
+    console.info(`[LeanGS] WebGPU color ready for ${this.count.toLocaleString()} Gaussians (LUT path)`);
   }
 
   writeUniforms(camX, camY, camZ, startIdx, batchCount) {
@@ -213,7 +213,7 @@ export class ColorCompute {
 
   dispatchAll(camX, camY, camZ) {
     if (!this.ready || this._deviceLost) return;
-    const encoder = this.device.createCommandEncoder({ label: "lrvdcf-color" });
+    const encoder = this.device.createCommandEncoder({ label: "leangs-color" });
     const pass = encoder.beginComputePass();
     pass.setPipeline(this.pipeline);
     pass.setBindGroup(0, this.bindGroup);
@@ -264,7 +264,7 @@ export class ColorCompute {
       this._readPending = false;
       this._lastReadAt = performance.now();
     } catch (err) {
-      console.warn("[LR-VDCF] GPU readback failed:", err);
+      console.warn("[LeanGS] GPU readback failed:", err);
       this._readPending = false;
       if (String(err).includes("lost") || String(err).includes("AbortError")) {
         this._deviceLost = true;

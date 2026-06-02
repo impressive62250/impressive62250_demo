@@ -1,5 +1,5 @@
 /**
- * Binary PLY loader for LR-VDCF Gaussian splats.
+ * Binary PLY loader for LeanGS Gaussian splats.
  * Expects: x,y,z, f_dc_0..2, alpha_0..K-1, opacity, scale_0..2, rot_0..3
  */
 
@@ -34,15 +34,15 @@ export function readPlyHeader(buffer) {
   return readHeader(buffer);
 }
 
-/** @returns {'lrvdcf'|'standard3dgs'} */
+/** @returns {'leangs'|'standard3dgs'} */
 export function detectPlySceneKind(properties) {
   const fRestCount = properties.filter((p) => p.startsWith("f_rest_")).length;
   const hasAlpha = properties.some((p) => p.startsWith("alpha_"));
   // Standard 3DGS exports use f_rest_* (typically 45 for SH3).
   if (fRestCount >= 9 || properties.includes("f_rest_0")) return "standard3dgs";
-  if (hasAlpha) return "lrvdcf";
+  if (hasAlpha) return "leangs";
   throw new Error(
-    "Unrecognized PLY: need standard 3DGS (f_rest_*) or LR-VDCF (alpha_*).",
+    "Unrecognized PLY: need standard 3DGS (f_rest_*) or LeanGS (alpha_*).",
   );
 }
 
@@ -122,8 +122,8 @@ export async function loadLrvdcfPly(urlOrBuffer) {
   }
 
   const { headerBytes, vertexCount, properties } = readHeader(buffer);
-  if (detectPlySceneKind(properties) !== "lrvdcf") {
-    throw new Error("Not an LR-VDCF PLY (missing alpha_* fields)");
+  if (detectPlySceneKind(properties) !== "leangs") {
+    throw new Error("Not an LeanGS PLY (missing alpha_* fields)");
   }
   const propIndex = Object.fromEntries(properties.map((p, i) => [p, i]));
   const stride = properties.length;
@@ -139,7 +139,7 @@ export async function loadLrvdcfPly(urlOrBuffer) {
   const K = alphaNames.length;
 
   if (!("x" in propIndex) || !alphaNames.length) {
-    throw new Error("Not an LR-VDCF PLY (missing f_dc / alpha_* fields)");
+    throw new Error("Not an LeanGS PLY (missing f_dc / alpha_* fields)");
   }
 
   const positions = new Float32Array(vertexCount * 3);

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline sanity checks for LR-VDCF web viewer (no browser required)."""
+"""Offline sanity checks for LeanGS web viewer (no browser required)."""
 
 from __future__ import annotations
 

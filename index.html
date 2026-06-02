@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LR-VDCF — Choose scene</title>
+  <title>LeanGS — Choose scene</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body class="page-choose">
@@ -11,7 +11,7 @@
   <main class="choose-shell">
     <header class="choose-hero">
       <p class="choose-eyebrow">3D Gaussian Viewer</p>
-      <h1>LR-VDCF Web Viewer</h1>
+      <h1>LeanGS Web Viewer</h1>
       <p class="subtitle">
         Select a scene on this page, then open the dedicated viewer. Each scene loads in a fresh page so switching scenes stays reliable.
       </p>
@@ -28,7 +28,7 @@
       <section class="choose-card">
         <div class="card-badge">A</div>
         <h2>Built-in demos</h2>
-        <p class="card-desc">Compact LR-VDCF scenes with optional view-dependent MLP highlights.</p>
+        <p class="card-desc">Compact LeanGS scenes with optional view-dependent MLP highlights.</p>
         <label class="field">
           <span>Scene</span>
           <select id="scene-select">
@@ -63,7 +63,7 @@
 
       <section class="choose-card">
         <div class="card-badge">B</div>
-        <h2>LR-VDCF upload</h2>
+        <h2>LeanGS upload</h2>
         <p class="card-desc"><code>scene.ply</code> with <code>alpha_*</code> plus <code>basis.json</code>.</p>
         <label class="field">
           <span>scene.ply</span>
@@ -96,7 +96,7 @@
 
     <p id="status" class="status choose-status">Pick a scene, then open the viewer.</p>
   </main>
-  <script type="module" src="js/choose.js?v=23"></script>
+  <script type="module" src="js/choose.js?v=25"></script>
   <script>
     if (location.protocol === "file:") {
       document.getElementById("protocol-banner").hidden = false;

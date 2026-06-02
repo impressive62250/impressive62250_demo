@@ -1,5 +1,5 @@
 /**
- * CPU reference implementation of ViewBasisNetwork + LR-VDCF color.
+ * CPU reference implementation of ViewBasisNetwork + LeanGS color.
  * Used for validation; production path uses WebGPU compute.
  */
 

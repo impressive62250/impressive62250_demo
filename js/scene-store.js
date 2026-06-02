@@ -2,7 +2,7 @@
  * Temporary storage for local uploads (scene selection page → viewer page).
  */
 
-const DB_NAME = "lrvdcf-viewer";
+const DB_NAME = "leangs-viewer";
 const DB_VERSION = 1;
 const STORE = "uploads";
 
@@ -19,7 +19,7 @@ function openDb() {
 
 /**
  * @param {string} id
- * @param {{ kind: 'lrvdcf'|'sh3', ply: ArrayBuffer, basisJson?: string, lut?: ArrayBuffer, fileName?: string }} payload
+ * @param {{ kind: 'leangs'|'sh3', ply: ArrayBuffer, basisJson?: string, lut?: ArrayBuffer, fileName?: string }} payload
  */
 export async function putUpload(id, payload) {
   const db = await openDb();
