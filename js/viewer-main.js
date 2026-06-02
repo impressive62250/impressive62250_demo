@@ -114,12 +114,26 @@ function refreshSceneModeLabel() {
   if (sceneModeEl) sceneModeEl.textContent = sceneModeLabel();
 }
 
-function updateHud(extra = {}) {
+/** PLY + basis (+ LUT if known) size in MB; null if unknown. */
+function formatAssetMb() {
+  const m = currentManifest;
+  if (!m) return null;
+  let bytes = m.total_bytes;
+  if (bytes == null && m.ply_bytes != null) {
+    bytes = m.ply_bytes + (m.basis_bytes || 0) + (m.direction_lut_bytes || 0);
+  }
+  if (!bytes || bytes <= 0) return null;
+  return (bytes / (1024 * 1024)).toFixed(1);
+}
+
+function updateHud() {
   const count = sceneData?.count ?? gaussianViewer?.splatCount ?? 0;
   const initLine = formatInitTimingsLine();
+  const assetMb = formatAssetMb();
+  const assetPart = assetMb != null ? ` | Asset: ${assetMb} MB` : "";
   hud.innerHTML = `
     <div><strong>LR-VDCF Web Viewer</strong> — ${sceneModeLabel()}</div>
-    <div>Gaussians: ${count.toLocaleString()} | MLP: ${sceneKind === "lrvdcf" && useMlp ? "on" : "off"} | Asset: ${extra.totalMb ?? "?"} MB</div>
+    <div>Gaussians: ${count.toLocaleString()} | MLP: ${sceneKind === "lrvdcf" && useMlp ? "on" : "off"}${assetPart}</div>
     <div>FPS: ${fps.toFixed(1)} | Color: ${colorMs.toFixed(1)} ms | Backend: ${backendLabel()}</div>
     ${initLine ? `<div>Init: ${initLine}</div>` : ""}
     <div class="hint">Left drag: orbit · Right drag: pan · Scroll: zoom</div>
@@ -257,14 +271,10 @@ async function initScene(data, plySource, manifest = {}, viewJson = null, mlpOpt
     cpuColorCache = null;
   }
 
-  const totalMb = manifest.total_bytes
-    ? (manifest.total_bytes / (1024 * 1024)).toFixed(1)
-    : (((manifest.ply_bytes || 0) + (manifest.basis_bytes || 0)) / (1024 * 1024)).toFixed(1);
-
   frameCount = 0;
   lastFpsT = performance.now();
   refreshSceneModeLabel();
-  updateHud({ totalMb });
+  updateHud();
   loopActive = true;
   rafId = requestAnimationFrame(loop);
 }
@@ -300,11 +310,8 @@ async function initStandard3dgsScene(plyBuffer, positions, properties, manifest 
 
   frameCount = 0;
   lastFpsT = performance.now();
-  const totalMb = manifest.ply_bytes
-    ? (manifest.ply_bytes / (1024 * 1024)).toFixed(1)
-    : "?";
   refreshSceneModeLabel();
-  updateHud({ totalMb });
+  updateHud();
   loopActive = true;
   rafId = requestAnimationFrame(loop);
 }
@@ -407,7 +414,10 @@ async function loadFromIndexedUpload(id, kind) {
     initTimings.plyParse = performance.now() - tPly;
     initTimings.basisLoad = 0;
     currentManifest = {
-      total_bytes: stored.ply.byteLength + stored.basisJson.length,
+      total_bytes:
+        stored.ply.byteLength +
+        stored.basisJson.length +
+        (stored.lut?.byteLength || 0),
       ...(stored.lut ? { direction_lut: "upload" } : {}),
     };
     assetBase = "";
