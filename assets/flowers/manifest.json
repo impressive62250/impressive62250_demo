@@ -1,0 +1,11 @@
+{
+  "name": "flowers",
+  "ply": "scene.ply",
+  "basis": "basis.json",
+  "K": 5,
+  "ply_bytes": 35548835,
+  "basis_bytes": 968887,
+  "total_bytes": 36763494,
+  "direction_lut": "direction_lut.bin",
+  "direction_lut_bytes": 245772
+}

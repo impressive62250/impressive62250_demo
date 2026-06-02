@@ -1,0 +1,11 @@
+{
+  "name": "drjohnson",
+  "ply": "scene.ply",
+  "basis": "basis.json",
+  "K": 5,
+  "ply_bytes": 18700091,
+  "basis_bytes": 969117,
+  "total_bytes": 19914980,
+  "direction_lut": "direction_lut.bin",
+  "direction_lut_bytes": 245772
+}

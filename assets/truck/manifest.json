@@ -1,0 +1,11 @@
+{
+  "name": "truck",
+  "ply": "scene.ply",
+  "basis": "basis.json",
+  "K": 5,
+  "ply_bytes": 18531483,
+  "basis_bytes": 968519,
+  "total_bytes": 19745774,
+  "direction_lut": "direction_lut.bin",
+  "direction_lut_bytes": 245772
+}

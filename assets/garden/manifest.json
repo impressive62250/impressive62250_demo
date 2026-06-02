@@ -1,0 +1,11 @@
+{
+  "name": "garden",
+  "ply": "scene.ply",
+  "basis": "basis.json",
+  "K": 5,
+  "ply_bytes": 58342595,
+  "basis_bytes": 969512,
+  "total_bytes": 59557879,
+  "direction_lut": "direction_lut.bin",
+  "direction_lut_bytes": 245772
+}

@@ -1,0 +1,11 @@
+{
+  "name": "bonsai",
+  "ply": "scene.ply",
+  "basis": "basis.json",
+  "K": 5,
+  "ply_bytes": 19427851,
+  "basis_bytes": 969223,
+  "total_bytes": 20642846,
+  "direction_lut": "direction_lut.bin",
+  "direction_lut_bytes": 245772
+}

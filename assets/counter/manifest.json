@@ -1,0 +1,11 @@
+{
+  "name": "counter",
+  "ply": "scene.ply",
+  "basis": "basis.json",
+  "K": 5,
+  "ply_bytes": 14749683,
+  "basis_bytes": 969166,
+  "total_bytes": 15964621,
+  "direction_lut": "direction_lut.bin",
+  "direction_lut_bytes": 245772
+}

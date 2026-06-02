@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LR-VDCF — Choose scene</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="page-choose">
+  <div class="choose-bg" aria-hidden="true"></div>
+  <main class="choose-shell">
+    <header class="choose-hero">
+      <p class="choose-eyebrow">3D Gaussian Viewer</p>
+      <h1>LR-VDCF Web Viewer</h1>
+      <p class="subtitle">
+        Select a scene on this page, then open the dedicated viewer. Each scene loads in a fresh page so switching scenes stays reliable.
+      </p>
+    </header>
+
+    <div id="protocol-banner" class="protocol-banner" hidden>
+      <strong>Use a local web server.</strong>
+      Opening HTML files directly (<code>file://</code>) breaks PLY loading. Run
+      <code>python3 -m http.server 8080</code> and visit
+      <code>http://localhost:8080/</code>.
+    </div>
+
+    <div class="choose-grid">
+      <section class="choose-card">
+        <div class="card-badge">A</div>
+        <h2>Built-in demos</h2>
+        <p class="card-desc">Compact LR-VDCF scenes with optional view-dependent MLP highlights.</p>
+        <label class="field">
+          <span>Scene</span>
+          <select id="scene-select">
+            <option value="" selected>— choose —</option>
+            <optgroup label="Deep Blending">
+              <option value="playroom">playroom · ~13 MB</option>
+              <option value="drjohnson">drjohnson · ~19 MB</option>
+            </optgroup>
+            <optgroup label="Mip-NeRF 360">
+              <option value="bicycle">bicycle · ~40 MB</option>
+              <option value="bonsai">bonsai · ~19 MB</option>
+              <option value="counter">counter · ~15 MB</option>
+              <option value="flowers">flowers · ~35 MB</option>
+              <option value="garden">garden · ~57 MB</option>
+              <option value="kitchen">kitchen · ~27 MB</option>
+              <option value="room">room · ~15 MB</option>
+              <option value="stump">stump · ~29 MB</option>
+              <option value="treehill">treehill · ~29 MB</option>
+            </optgroup>
+            <optgroup label="Tanks &amp; Temples">
+              <option value="train">train · ~16 MB</option>
+              <option value="truck">truck · ~18 MB</option>
+            </optgroup>
+          </select>
+        </label>
+        <label class="field checkbox mlp-only">
+          <input type="checkbox" id="mlp-default" />
+          <span>Enable MLP highlights in viewer</span>
+        </label>
+        <button id="open-demo" type="button" class="btn-primary">Open viewer</button>
+      </section>
+
+      <section class="choose-card">
+        <div class="card-badge">B</div>
+        <h2>LR-VDCF upload</h2>
+        <p class="card-desc"><code>scene.ply</code> with <code>alpha_*</code> plus <code>basis.json</code>.</p>
+        <label class="field">
+          <span>scene.ply</span>
+          <input type="file" id="file-ply" accept=".ply" />
+        </label>
+        <label class="field">
+          <span>basis.json</span>
+          <input type="file" id="file-basis" accept=".json" />
+        </label>
+        <label class="field">
+          <span>direction_lut.bin <em>(optional, faster MLP)</em></span>
+          <input type="file" id="file-lut" accept=".bin" />
+        </label>
+        <button id="open-local" type="button" class="btn-primary">Open viewer</button>
+      </section>
+
+      <section class="choose-card choose-card-accent">
+        <div class="card-badge">C</div>
+        <h2>Standard 3DGS (SH)</h2>
+        <p class="card-desc">
+          Standard INRIA-style <code>point_cloud.ply</code> with <code>f_rest_*</code>. View-dependent color via spherical harmonics — <em>no MLP</em>.
+        </p>
+        <label class="field">
+          <span>point_cloud.ply</span>
+          <input type="file" id="file-ply-sh3" accept=".ply" />
+        </label>
+        <button id="open-sh3" type="button" class="btn-accent">Open viewer</button>
+      </section>
+    </div>
+
+    <p id="status" class="status choose-status">Pick a scene, then open the viewer.</p>
+  </main>
+  <script type="module" src="js/choose.js?v=22"></script>
+  <script>
+    if (location.protocol === "file:") {
+      document.getElementById("protocol-banner").hidden = false;
+    }
+  </script>
+</body>
+</html>

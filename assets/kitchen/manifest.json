@@ -1,0 +1,11 @@
+{
+  "name": "kitchen",
+  "ply": "scene.ply",
+  "basis": "basis.json",
+  "K": 5,
+  "ply_bytes": 27658227,
+  "basis_bytes": 969410,
+  "total_bytes": 28873409,
+  "direction_lut": "direction_lut.bin",
+  "direction_lut_bytes": 245772
+}

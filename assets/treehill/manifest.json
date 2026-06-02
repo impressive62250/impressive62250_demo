@@ -1,0 +1,11 @@
+{
+  "name": "treehill",
+  "ply": "scene.ply",
+  "basis": "basis.json",
+  "K": 5,
+  "ply_bytes": 29394907,
+  "basis_bytes": 968239,
+  "total_bytes": 30608918,
+  "direction_lut": "direction_lut.bin",
+  "direction_lut_bytes": 245772
+}

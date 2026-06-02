@@ -1,0 +1,11 @@
+{
+  "name": "stump",
+  "ply": "scene.ply",
+  "basis": "basis.json",
+  "K": 5,
+  "ply_bytes": 29807363,
+  "basis_bytes": 968889,
+  "total_bytes": 31022024,
+  "direction_lut": "direction_lut.bin",
+  "direction_lut_bytes": 245772
+}

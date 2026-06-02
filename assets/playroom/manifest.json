@@ -1,0 +1,11 @@
+{
+  "name": "playroom",
+  "ply": "scene.ply",
+  "basis": "basis.json",
+  "K": 5,
+  "ply_bytes": 12669891,
+  "basis_bytes": 969187,
+  "total_bytes": 13884850,
+  "direction_lut": "direction_lut.bin",
+  "direction_lut_bytes": 245772
+}

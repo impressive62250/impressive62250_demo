@@ -1,0 +1,11 @@
+{
+  "name": "train",
+  "ply": "scene.ply",
+  "basis": "basis.json",
+  "K": 5,
+  "ply_bytes": 15932315,
+  "basis_bytes": 968200,
+  "total_bytes": 17146287,
+  "direction_lut": "direction_lut.bin",
+  "direction_lut_bytes": 245772
+}

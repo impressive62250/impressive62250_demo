@@ -1,0 +1,12 @@
+# Python (export script only)
+__pycache__/
+*.pyc
+.DS_Store
+.env
+
+# Editor
+.vscode/
+.idea/
+
+# Large temp exports
+/tmp/

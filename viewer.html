@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LR-VDCF — Viewer</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.module.js",
+      "@mkkellogg/gaussian-splats-3d": "https://cdn.jsdelivr.net/npm/@mkkellogg/gaussian-splats-3d@0.4.7/build/gaussian-splats-3d.module.js"
+    }
+  }
+  </script>
+</head>
+<body class="page-viewer">
+  <div id="hud"></div>
+  <div id="sidebar">
+    <a class="back-link" href="index.html">← Choose another scene</a>
+    <h1 id="scene-title">Loading…</h1>
+    <p id="scene-mode" class="scene-mode-label"></p>
+
+    <div id="mlp-section">
+      <label class="field checkbox">
+        <input type="checkbox" id="mlp-toggle" />
+        <span>LR-VDCF MLP highlights</span>
+      </label>
+      <p class="hint-inline">Only for LR-VDCF demos (not standard 3DGS SH).</p>
+    </div>
+
+    <button id="reset-view" type="button" class="secondary">Reset view</button>
+    <p id="status" class="status">Loading scene...</p>
+  </div>
+  <div id="viewer-root"></div>
+  <script type="module" src="js/viewer-main.js?v=22"></script>
+</body>
+</html>

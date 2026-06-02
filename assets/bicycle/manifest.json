@@ -1,0 +1,11 @@
+{
+  "name": "bicycle",
+  "ply": "scene.ply",
+  "basis": "basis.json",
+  "K": 5,
+  "ply_bytes": 41115451,
+  "basis_bytes": 968684,
+  "total_bytes": 42329907,
+  "direction_lut": "direction_lut.bin",
+  "direction_lut_bytes": 245772
+}
